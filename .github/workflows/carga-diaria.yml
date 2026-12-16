@@ -1,0 +1,34 @@
+# Caverel Flotas · carga diaria automática SIN Altoro.
+# Histórico guardado + días de Uber hasta ayer → actual.json, mapas de calor, comparativa, histórico mensual, códigos y última carga.
+# Horas en UTC: 4:20, 5:20 y 6:20 UTC = 5:20, 6:20 y 7:20 en Madrid en invierno (una hora más en verano).
+# La descarga nocturna de Uber acaba sobre las 4:40 entre semana y las 2:30 el fin de semana. Si ya está al día, el script no hace nada.
+# Secretos (Settings → Secrets and variables → Actions): SUPABASE_URL y SUPABASE_SERVICE_KEY.
+name: Carga diaria sin Altoro
+
+on:
+  schedule:
+    - cron: '20 4 * * *'
+    - cron: '20 5 * * *'
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Forzar la carga aunque ya esté al día (1 = sí)'
+        required: false
+        default: '0'
+
+jobs:
+  cargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node automatico/cargar.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          FORZAR: ${{ github.event.inputs.forzar || '0' }}
