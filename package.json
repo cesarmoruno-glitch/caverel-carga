@@ -1,0 +1,10 @@
+{
+  "name": "caverel-carga-automatica",
+  "private": true,
+  "description": "Caverel Flotas · carga diaria automática sin Altoro (GitHub Actions)",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "papaparse": "^5.4.1"
+  }
+}
