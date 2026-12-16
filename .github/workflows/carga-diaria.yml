@@ -7,9 +7,9 @@ name: Carga diaria sin Altoro
 
 on:
   schedule:
-    - cron: '20 4 * * *'
     - cron: '20 5 * * *'
     - cron: '20 6 * * *'
+    - cron: '20 7 * * *'
   workflow_dispatch:
     inputs:
       forzar:
