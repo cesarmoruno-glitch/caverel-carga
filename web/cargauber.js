@@ -24,7 +24,10 @@
     async function terminar(ing) {
       let maxF = ''; recientes.forEach(o => { const f = isoF(o.fecha); if (f > maxF) maxF = f; });
       const ultCompleto = hastaFijo || (maxF ? mas(maxF, -1) : mas(CORTE, -1));
-      if (ultCompleto >= AYER) { recientes.forEach(ing.add); return { dias: [], filas: 0, fact: 0 }; }
+      if (ultCompleto >= AYER) { recientes.forEach(ing.add);
+        // histórico guardado completo hasta ayer: marca del día siguiente para que el último día cuente como completo (si no, la ingesta lo toma como «a medias»)
+        if (hastaFijo) ing.add({ fecha: mas(ultCompleto, 1) + ' 00:00:00', conductorId: '00000000-0000-0000-0000-000000000000', empresaNombre: '' });
+        return { dias: [], filas: 0, fact: 0 }; }
       const a = mas(ultCompleto, 1);
       const [ud, uh] = await Promise.all([
         todas(() => sb.from('uber_dia').select('dia,org,flota,conductor,matricula,viajes,canc_cli,canc_cond,facturacion,km,por_hora').gte('dia', a).lte('dia', AYER).order('dia')),
